@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2027-01-01T12:20:51.671Z",
+  "generatedAt": "2027-01-01T12:31:07.968Z",
   "repo": "Its2Pawan/assets-library-packs",
   "branch": "main",
-  "count": 1592,
+  "count": 1593,
   "items": [
     {
       "name": "Picsart_27-01-01_17-11-20-085.jpg",
@@ -1920,6 +1920,15 @@
       "category": "overlays",
       "ext": "png",
       "size": 44423
+    },
+    {
+      "name": "gta-city-sunset-background.jpg",
+      "path": "library/thumbnail/gta/background/gta-city-sunset-background.jpg",
+      "type": "thumbnail",
+      "game": "gta",
+      "category": "background",
+      "ext": "jpg",
+      "size": 207494
     },
     {
       "name": "Picsart_27-01-01_17-37-17-338.jpg",
