@@ -1,9 +1,18 @@
 {
-  "generatedAt": "2027-01-01T10:58:28.079Z",
+  "generatedAt": "2027-01-01T11:56:56.838Z",
   "repo": "Its2Pawan/assets-library-packs",
   "branch": "main",
-  "count": 1589,
+  "count": 1591,
   "items": [
+    {
+      "name": "Picsart_27-01-01_17-11-20-085.jpg",
+      "path": "library/editing/free-fire/backgrounds/Picsart_27-01-01_17-11-20-085.jpg",
+      "type": "editing",
+      "game": "free-fire",
+      "category": "backgrounds",
+      "ext": "jpg",
+      "size": 327125
+    },
     {
       "name": "1.jpg",
       "path": "library/editing/minecraft/effects/1.jpg",
@@ -4062,6 +4071,15 @@
       "category": "background",
       "ext": "png",
       "size": 11653
+    },
+    {
+      "name": "Picsart_27-01-01_16-56-25-009.jpg",
+      "path": "library/thumbnail/minecraft/background/Picsart_27-01-01_16-56-25-009.jpg",
+      "type": "thumbnail",
+      "game": "minecraft",
+      "category": "background",
+      "ext": "jpg",
+      "size": 488866
     },
     {
       "name": "picsart-23-05-05-18-10-08-304.jpg",
