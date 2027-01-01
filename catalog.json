@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2027-01-01T12:00:09.334Z",
+  "generatedAt": "2027-01-01T12:20:51.671Z",
   "repo": "Its2Pawan/assets-library-packs",
   "branch": "main",
-  "count": 1591,
+  "count": 1592,
   "items": [
     {
       "name": "Picsart_27-01-01_17-11-20-085.jpg",
@@ -1920,6 +1920,15 @@
       "category": "overlays",
       "ext": "png",
       "size": 44423
+    },
+    {
+      "name": "Picsart_27-01-01_17-37-17-338.jpg",
+      "path": "library/thumbnail/gta/background/Picsart_27-01-01_17-37-17-338.jpg",
+      "type": "thumbnail",
+      "game": "gta",
+      "category": "background",
+      "ext": "jpg",
+      "size": 129575
     },
     {
       "name": "02946e2f-4bc4-48cd-be98-1d45a6cd9f9b.jpeg",
