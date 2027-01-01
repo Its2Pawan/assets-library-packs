@@ -1,0 +1,27 @@
+name: Auto add contributor
+on:
+  pull_request:
+    types: [closed]
+permissions:
+  contents: write
+jobs:
+  add:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Add contributor to CONTRIBUTORS.md
+        run: |
+          user="${{ github.event.pull_request.user.login }}"
+          touch CONTRIBUTORS.md
+          grep -q "## Contributors" CONTRIBUTORS.md || printf "# Contributors\n\nThanks to everyone who adds packs to Assets Library.\n\n## Contributors\n\n" > CONTRIBUTORS.md
+          if ! grep -q "github.com/$user)" CONTRIBUTORS.md; then
+            printf -- "- [@%s](https://github.com/%s) — [![%s](https://github.com/%s.png?size=40)](https://github.com/%s)\n" "$user" "$user" "$user" "$user" "$user" >> CONTRIBUTORS.md
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add CONTRIBUTORS.md
+          git diff --cached --quiet || git commit -m "docs: add @$user as contributor"
+          git push
