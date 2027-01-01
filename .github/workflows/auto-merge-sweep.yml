@@ -1,0 +1,46 @@
+name: Auto-merge sweep
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Merge image/font PRs, gate video/zip, sync contributors
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          for pr in $(gh pr list --state open --json number --jq '.[].number'); do
+            files=$(gh api repos/${{ github.repository }}/pulls/$pr/files --paginate --jq '.[].filename')
+            echo "PR #$pr files: $files"
+            if echo "$files" | grep -qiE '\.(mp4|webm|mov|zip|psd|ai)$'; then
+              gh label create needs-review --color FBCA04 --description "Manual review required" 2>/dev/null || true
+              gh pr edit $pr --add-label needs-review || true
+              echo "PR #$pr needs manual review"
+              continue
+            fi
+            if echo "$files" | node scripts/validate-library.mjs --stdin; then
+              gh pr merge $pr --squash || echo "PR #$pr merge failed"
+            else
+              echo "PR #$pr validation failed"
+            fi
+          done
+          git pull --rebase || true
+          touch CONTRIBUTORS.md
+          grep -q "^## Contributors" CONTRIBUTORS.md || printf "# Contributors\n\nThanks to everyone who adds packs to Assets Library.\n\n## Contributors\n\n" > CONTRIBUTORS.md
+          for user in $(gh pr list --state merged --limit 100 --json author --jq '.[].author.login' | sort -u); do
+            if ! grep -q "github.com/$user)" CONTRIBUTORS.md; then
+              printf -- "- [@%s](https://github.com/%s) - [![%s](https://github.com/%s.png?size=40)](https://github.com/%s)\n" "$user" "$user" "$user" "$user" "$user" >> CONTRIBUTORS.md
+            fi
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add CONTRIBUTORS.md
+          git diff --cached --quiet || { git commit -m "docs: sync contributors"; git push; }
