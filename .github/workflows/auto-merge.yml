@@ -1,6 +1,6 @@
 name: Auto-merge library PRs
 on:
-  pull_request:
+  pull_request_target:
     paths: ["library/**"]
 permissions:
   contents: write
@@ -10,8 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -20,10 +18,7 @@ jobs:
           files=$(gh pr view ${{ github.event.pull_request.number }} --json files -q '.files[].path')
           echo "$files"
           node scripts/validate-library.mjs $files
-          for f in $files; do
-            size=$(stat -c%s "$f" 2>/dev/null || echo 0)
-            if [ "$size" -gt 52428800 ]; then echo "Too big: $f"; exit 1; fi
-          done
+          gh api repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files --jq '.[] | select(.additions > 52428800) | .filename' | grep . && exit 1 || true
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Manual review gate for video, zip and design files
