@@ -1,6 +1,7 @@
 name: Validate library upload
 on:
   pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
     paths: ["library/**"]
 permissions:
   contents: read
