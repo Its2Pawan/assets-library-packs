@@ -22,3 +22,6 @@ jobs:
           git add catalog.json
           git diff --cached --quiet || git commit -m "chore: regenerate pack catalog"
           git push
+      - name: Trigger site redeploy
+        if: success()
+        run: curl -fsS -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}" || true
